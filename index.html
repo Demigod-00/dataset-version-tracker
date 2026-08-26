@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset Version Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="brand">Dataset Version Tracker</div>
+    <div class="sub">Version control for datasets</div>
+  </div>
+  <a href="/docs" target="_blank" class="api-link">API Docs</a>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">DATASET CONTROL CENTER</span>
+      <h1>Track every dataset change.</h1>
+      <p>Upload a dataset, create immutable versions, compare changes, restore an earlier snapshot, and download any version.</p>
+    </div>
+    <div class="upload-card">
+      <label for="fileInput" class="dropzone" id="dropzone">
+        <strong>Upload dataset</strong>
+        <span>CSV, JSON or TXT</span>
+        <small>Click to choose a file</small>
+      </label>
+      <input id="fileInput" type="file" accept=".csv,.json,.txt">
+      <button id="uploadBtn" class="primary">Create Version</button>
+      <div id="uploadStatus" class="status"></div>
+    </div>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <span class="eyebrow">YOUR DATASETS</span>
+      <h2>Version history</h2>
+    </div>
+    <input id="searchInput" class="search" placeholder="Search datasets...">
+  </section>
+
+  <div id="datasetGrid" class="grid">
+    <div class="empty">Loading datasets...</div>
+  </div>
+
+  <section id="detailPanel" class="detail hidden">
+    <div class="detail-head">
+      <div>
+        <span class="eyebrow">DATASET</span>
+        <h2 id="detailName">Dataset</h2>
+        <p id="detailMeta"></p>
+      </div>
+      <button class="ghost" onclick="closeDetail()">Close</button>
+    </div>
+
+    <div id="versionList" class="versions"></div>
+
+    <div class="compare-box">
+      <div>
+        <span class="eyebrow">COMPARE</span>
+        <h3>Inspect changes between versions</h3>
+      </div>
+      <div class="compare-controls">
+        <select id="fromVersion"></select>
+        <span>→</span>
+        <select id="toVersion"></select>
+        <button class="primary small" onclick="compareVersions()">Compare</button>
+      </div>
+      <pre id="compareResult" class="result hidden"></pre>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

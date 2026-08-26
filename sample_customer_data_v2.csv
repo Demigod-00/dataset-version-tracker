@@ -1,0 +1,5 @@
+id,name,age,email,city
+1,Aarav,22,aarav@example.com,Mumbai
+2,Meera,22,meera@example.com,Pune
+3,Rohan,21,rohan@example.com,Nashik
+4,Anaya,23,,Mumbai
