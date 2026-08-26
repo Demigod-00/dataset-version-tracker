@@ -21,7 +21,7 @@ app = FastAPI(
     version=settings.app_version,
 )
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/static", StaticFiles(directory="."), name="static")
 
 
 def get_storage_service(root: Path = Depends(get_storage_root)) -> StorageService:
