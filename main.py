@@ -13,15 +13,18 @@ from audit import AuditLog
 from service import DatasetService
 from storage import StorageService
 
-STATIC_DIR = Path(__file__).parent / "static"
+BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title=settings.app_name,
     description="Track dataset versions, compare changes, and restore previous snapshots.",
     version=settings.app_version,
+    openapi_url="/openapi.json",
+    docs_url="/docs",
+    redoc_url="/redoc",
 )
 
-app.mount("/static", StaticFiles(directory="."), name="static")
+app.mount("/static", StaticFiles(directory=str(BASE_DIR)), name="static")
 
 
 def get_storage_service(root: Path = Depends(get_storage_root)) -> StorageService:
@@ -46,7 +49,7 @@ async def request_timer(request: Request, call_next):
 
 @app.get("/", include_in_schema=False)
 async def dashboard():
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(BASE_DIR / "index.html")
 
 
 @app.get("/health", response_model=HealthResponse)
